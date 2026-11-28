@@ -231,7 +231,7 @@ for (const format of ['square', 'story'] as const) $(format === 'square' ? 'vid-
   const { recordVideo } = await import('./squiggle/video');
   progress('Preparing the video…', 0);
   const { blob, ext } = await recordVideo(m, l, { format, small: isPhone,
-    onProgress: (st, f) => progress(st === 'preparing' ? 'Preparing the video…' : 'Recording the video (23 s)… keep this tab open', f) });
+    onProgress: (st, f) => progress(st === 'preparing' ? 'Preparing the video…' : 'Recording the video (30 s)… keep this tab open', f) });
   save(blob, `${fileBase(m, l)}-${format === 'story' ? '9x16' : 'square'}.${ext}`);
 }));
 $('dl-share').addEventListener('click', () => run('Share image', async (m, l) => {

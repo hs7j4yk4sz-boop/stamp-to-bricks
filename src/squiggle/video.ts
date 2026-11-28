@@ -3,7 +3,7 @@
 // Squiggle's pieces gone) seen from where the camera's one slow move starts, the
 // build with brick clicks under that move, which goes on for a moment round the
 // finished model, a short look at the nameplate, then the whole model again under
-// its titles, ≈ 23 s. The move: an orbit round a model on a table; a Frame on its
+// its titles, then the instructions booklet in 3D, its pages turning (as in Punk to Bricks), ≈ 30 s. The move: an orbit round a model on a table; a Frame on its
 // wall is approached from further back and a little aside, where its relief shows,
 // until it is faced and the whole picture fills the view. Titles, the original
 // Squiggle and the site's mark over the 3D; in the square the model keeps clear of
@@ -23,13 +23,14 @@ import { renderHex } from '../core/palette';
 import { makeSoundtrack } from '../export/sound';
 import { SITE_NAME, SITE_URL } from './exports';
 import type { SqModel } from './model';
-import { SPECTRUM } from './spectrum';
+import { Book } from './book';
+import { PAGE_PX, SqPageMaker } from './booklet';
 import { Stage, STAGE_BG, type Shot, type View } from './stage';
 import { clamp01, easeIO, glide, lerp } from './timeline';
 
 export type VideoFormat = 'square' | 'story';
 /** what the video needs of the loaded Squiggle (a `Loaded` from load.ts will do) */
-export interface VideoSource { id: number | null; original?: string | null }
+export interface VideoSource { id: number | null; original?: string | null; hash?: string | null; features?: Record<string, string | number> }
 /** `take`: 1, or 2 and 3 when a take is done again (the page was busy: "Recording again…") */
 export interface VideoOptions { format: VideoFormat; small?: boolean; onProgress?: (stage: 'preparing' | 'recording', f: number, take: number) => void }
 /** how the kept take went: pictures drawn, the longest wait between two while the picture moves (s), the waits
@@ -70,6 +71,27 @@ const LAYOUT = {
 };
 /** px at 1080 wide the model keeps from the square's card and its caption; shots fitted along the camera's move */
 const CARD_ROOM = 20, MOVE_SHOTS = 40;
+
+/** The booklet at the end (as in Punk to Bricks): a 3D book whose pages turn slowly on a few pages (cover, a first
+ *  step, the middle), then riffle through the last steps and land on the finished model. `order`: booklet pages,
+ *  1-based, right-hand pages after each turn with the backs of the leaves before them; turns: [start, duration] s. */
+const SLOW = 1.2, FLIP = 0.6, HOLD = 1.6, BOOK_FADE = 0.6;
+export function bookPlan(total: number, firstStep: number, steps: number) {
+  const step = (f: number) => firstStep + Math.round(f * (steps - 1));
+  const right = [1, step(0), step(0.5)], nSlow = right.length;
+  for (let i = 1; i <= 8; i++) right.push(step(0.5 + (0.5 * i) / 9));
+  right.push(total);
+  const order: number[] = [];
+  right.forEach((n, i) => { if (i) order.push(Math.max(2, Math.min(total - 1, n - 1))); order.push(n); });
+  const turns: [number, number][] = [];
+  let at = 0.4 + SLOW;
+  for (let j = 1; j < right.length; j++) {
+    const fast = j >= nSlow, d = fast ? Math.max(0.22, 0.45 * Math.pow(0.85, j - nSlow)) : FLIP;
+    turns.push([at, d]);
+    at += fast ? Math.max(0.12, 0.3 * Math.pow(0.82, j - nSlow)) : SLOW;
+  }
+  return { order, turns, length: turns[turns.length - 1][0] + turns[turns.length - 1][1] + HOLD };
+}
 
 export function videoMime(): { mime: string; ext: 'mp4' | 'webm' } | null {
   if (typeof MediaRecorder === 'undefined') return null;
@@ -247,10 +269,26 @@ export async function recordVideo(m: SqModel, src: VideoSource, o: VideoOptions)
   o.onProgress?.('preparing', 0, 1);
   const story = o.format === 'story', L = LAYOUT[o.format], { k, W, H } = videoSize(o), px = (v: number) => Math.round(v * k);
   const stage = videoStage(m, o);
-  let ac: AudioContext | null = null, stream = null as MediaStream | null;
+  let ac: AudioContext | null = null, stream = null as MediaStream | null, bookRef: Book | null = null;
   try {
     const img = src.original ? await loadImage(src.original) : null;
-    const plan = planVideo(stage, m, src, img, o), { duration, shotAt, alpha } = plan, { t1, tc, te, tEnd } = plan.times, tl = stage.tl!;
+    const plan = planVideo(stage, m, src, img, o), { shotAt, alpha } = plan, { t1, tc, te, tEnd } = plan.times, tl = stage.tl!;
+    // the booklet's pages, drawn now (a few seconds), then the book that turns them after the titles
+    const maker = new SqPageMaker(m, { id: src.id, hash: src.hash ?? null, features: src.features ?? {}, original: src.original ?? '' }, { quality: o.small ? 1 : 1.2 });
+    const bp = bookPlan(maker.total, maker.firstStep, maker.steps), want = [...new Set(bp.order)], got = new Map<number, HTMLCanvasElement>();
+    const pw = o.small ? 1100 : 1600;
+    try {
+      for (const n of want) {
+        const pg = await maker.page(n), c = document.createElement('canvas');
+        c.width = pw; c.height = Math.round((pw * PAGE_PX[1]) / PAGE_PX[0]);
+        c.getContext('2d')!.drawImage(pg, 0, 0, c.width, c.height);
+        got.set(n, c);
+        o.onProgress?.('preparing', (got.size / want.length) * 0.9, 1);
+      }
+    } finally { maker.dispose(); }
+    const book = new Book(bp.order.map(n => got.get(n)!), PAGE_PX[1] / PAGE_PX[0], W / H, bp.turns);
+    bookRef = book;
+    const tBook = plan.duration, duration = tBook + bp.length;
     const [title, sub] = plan.titles, url = SITE_URL.replace(/^https:\/\/|\/$/g, '');
     const gl = stage.renderer.domElement;
     // the picture filmed: a canvas made afresh for each take
@@ -285,20 +323,35 @@ export async function recordVideo(m: SqModel, src: VideoSource, o: VideoOptions)
       x.fillText(CAPTION, c.caption[0], c.caption[1]);
       x.restore();
     };
-    // the share image's footer: eleven bricks stepping up and down, the site's name, its address under it
+    // the share image's footer: a little stamp (grey perforation, two blocks, an outline), the site's name, its address
     const brand = () => {
-      const [ns, nb] = L.name, [us, ub] = L.url, s = (ns * k) / 24, bw = Math.round(7 * s), gap = Math.round(14 * s);
+      const [ns, nb] = L.name, [us, ub] = L.url, s = (ns * k) / 24, gap = Math.round(14 * s);
       x.font = `800 ${px(ns)}px ${FONT}`;
-      const nameW = x.measureText(SITE_NAME).width, mw = SPECTRUM.length * bw;
-      const x0 = Math.round(story ? (W - mw - gap - nameW) / 2 : px(44)), base = px(nb);
-      SPECTRUM.forEach((c, i) => { x.fillStyle = renderHex(c.id); x.fillRect(x0 + i * bw, Math.round(base - 17 * s + Math.sin(i * 0.7) * 4 * s), bw, Math.round(12 * s)); });
+      const nameW = x.measureText(SITE_NAME).width, mw = Math.round(24 * s);
+      const x0 = Math.round(story ? (W - mw - gap - nameW) / 2 : px(44)), base = px(nb), y0 = Math.round(base - 21 * s), u = s;
+      x.fillStyle = '#fff'; x.fillRect(x0, y0, mw, mw);
+      x.fillStyle = renderHex(86);
+      for (let i = 0; i < mw; i += 4 * u) { x.fillRect(x0 + i, y0, 2 * u, 2 * u); x.fillRect(x0 + i, y0 + mw - 2 * u, 2 * u, 2 * u); x.fillRect(x0, y0 + i, 2 * u, 2 * u); x.fillRect(x0 + mw - 2 * u, y0 + i, 2 * u, 2 * u); }
+      x.fillStyle = renderHex(11); x.fillRect(x0 + 5 * u, y0 + 5 * u, 6 * u, 7 * u);
+      x.fillStyle = renderHex(7); x.fillRect(x0 + 13 * u, y0 + 5 * u, 6 * u, 7 * u);
+      x.strokeStyle = renderHex(11); x.lineWidth = 1.5 * u; x.strokeRect(x0 + 5.5 * u, y0 + 15 * u, 13 * u, 4.5 * u);
       x.fillStyle = INK; x.textAlign = 'left'; x.fillText(SITE_NAME, x0 + mw + gap, base);
       x.fillStyle = MUTED; x.font = `500 ${px(us)}px ${FONT}`; x.textAlign = story ? 'center' : 'left';
       x.fillText(url, story ? W / 2 : x0 + mw + gap, px(ub));
     };
     // the 3D is drawn only when something moved: the pieces until the last one lands, the camera until the end
     let posed = NaN, still3d = false;
+    // the last picture of the model with its titles, for the cross-fade into the booklet
+    const endShot = document.createElement('canvas'); endShot.width = W; endShot.height = H;
     const frame = (t: number) => {
+      if (t >= tBook) {
+        const tb = t - tBook;
+        book.pose(tb); stage.renderer.render(book.scene, book.camera);
+        if (tb < BOOK_FADE) { x.drawImage(endShot, 0, 0); x.globalAlpha = easeIO(tb / BOOK_FADE); }
+        x.drawImage(gl, 0, 0, W, H); x.globalAlpha = 1;
+        still3d = false; posed = NaN;
+        return;
+      }
       x.fillStyle = STAGE_BG; x.fillRect(0, 0, W, H);
       if (t < INTRO) x.drawImage(still, 0, 0);
       else {
@@ -324,7 +377,9 @@ export async function recordVideo(m: SqModel, src: VideoSource, o: VideoOptions)
     };
 
     const ctx = ac = new AudioContext({ sampleRate: 48000 });
-    const buf = makeSoundtrack(m, { start: tl.start.map(v => v + t1), drop: tl.drop }, duration, undefined, {
+    // the end picture, once: the model's last frame under its titles
+    canvas(); frame(tBook - 1e-3); endShot.getContext('2d')!.drawImage(out, 0, 0); posed = NaN; still3d = false;
+    const buf = makeSoundtrack(m, { start: tl.start.map(v => v + t1), drop: tl.drop }, duration, { at: tBook, flips: book.sched }, {
       whooshes: [[INTRO - 0.05, FADE + 0.5, 0.1], ...(plan.close ? [[tc - 0.1, TO_NP + 0.25, 0.18], [te - 0.1, BACK + 0.25, 0.15]] as [number, number, number][] : [])],
     });
     const dest = ctx.createMediaStreamDestination();
@@ -371,7 +426,7 @@ export async function recordVideo(m: SqModel, src: VideoSource, o: VideoOptions)
             frame(at); shoot();
             const now = performance.now(), wait = (now - last) / 1000;
             // a wait shows only while the picture moves: not on the opening still, nor on the end
-            if (at > INTRO && shown < tEnd) {
+            if (at > INTRO && (shown < tEnd || shown >= tBook)) {
               moving++; spent += (now - before) / 1000;
               gap = Math.max(gap, wait);
               if (wait > STALL) { stalls++; lost += wait - 1 / FPS; }
@@ -410,5 +465,6 @@ export async function recordVideo(m: SqModel, src: VideoSource, o: VideoOptions)
     stream?.getTracks().forEach(tr => tr.stop());
     await ac?.close().catch(() => undefined);
     stage.dispose();
+    bookRef?.dispose();
   }
 }
