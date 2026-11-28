@@ -1,0 +1,847 @@
+{
+  "ink": "#2c2c2a",
+  "paper": "#FFFDF9",
+  "luckyInk": "#0000FF",
+  "vectors": [
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 560x598",
+        "hatch 0,638 560x762",
+        "lines 600,0 768x571",
+        "squiggle 600,611 768x789",
+        "dots 1408,0 712x856",
+        "solid 1408,896 712x504"
+      ],
+      "svgBytes": 6971,
+      "svgKeccak": "0x1df7df25971200553e1c39ca930902136625ea3513eed2d3f572663a4c67d285"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 708x652",
+        "hatch 0,692 708x708",
+        "solid 748,0 691x489",
+        "lines 748,529 691x871",
+        "outline 1479,0 641x394",
+        "squiggle 1479,434 641x966"
+      ],
+      "svgBytes": 1719,
+      "svgKeccak": "0x2d731ef61e3c298defd1732f71ae3db8770301f580f72887c57a8edd034c066d"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "hatch 0,0 616x856",
+        "lines 0,896 616x504",
+        "squiggle 656,0 680x666",
+        "outline 656,706 680x694",
+        "solid 1376,0 744x748",
+        "dots 1376,788 744x612"
+      ],
+      "svgBytes": 5853,
+      "svgKeccak": "0x42e7239cef51c3ace5861e47d8968134314ef999922e0de2c8742ea2d360543f"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 677x584",
+        "lines 0,624 677x776",
+        "squiggle 717,0 784x884",
+        "hatch 717,924 784x476",
+        "outline 1541,0 579x421",
+        "dots 1541,461 579x939"
+      ],
+      "svgBytes": 6472,
+      "svgKeccak": "0x0420cc88bf5d3c1728ef0969241580d4c27cd2bb107167f55e42d144e9c64784"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 690x448",
+        "dots 0,488 690x912",
+        "lines 730,0 714x829",
+        "solid 730,869 714x531",
+        "hatch 1484,0 636x408",
+        "squiggle 1484,448 636x952"
+      ],
+      "svgBytes": 7313,
+      "svgKeccak": "0x24e8b46bf5f9e9137b90c704972ab29c9f8d4e8bb699b9a802bf12422025634c"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 761x802",
+        "hatch 0,842 761x558",
+        "solid 801,0 663x544",
+        "squiggle 801,584 663x816",
+        "lines 1504,0 616x367",
+        "dots 1504,407 616x993"
+      ],
+      "svgBytes": 7248,
+      "svgKeccak": "0x4d23e281f006778cf3a4267b46e27fe922e98206546c87ae99a7556327d8882b"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000006",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 576x489",
+        "hatch 0,529 576x871",
+        "lines 616,0 576x380",
+        "squiggle 616,420 576x980",
+        "dots 1232,0 888x503",
+        "solid 1232,543 888x857"
+      ],
+      "svgBytes": 5456,
+      "svgKeccak": "0x6851f99f0e6a8f5a21272ea1d7e9c733046cd46916eaebc7aecf27f66917afe4"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 698x421",
+        "squiggle 0,461 698x939",
+        "dots 738,0 692x584",
+        "solid 738,624 692x776",
+        "lines 1470,0 650x408",
+        "solid 1470,448 650x952"
+      ],
+      "svgBytes": 4514,
+      "svgKeccak": "0x03b6bda77c12e1073155b370dd7052a9e2a4eae7ca4a4930a37156c906bbdcdd"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000008",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "hatch 0,0 772x503",
+        "dots 0,543 772x857",
+        "solid 812,0 661x761",
+        "lines 812,801 661x599",
+        "squiggle 1513,0 607x788",
+        "solid 1513,828 607x572"
+      ],
+      "svgBytes": 7327,
+      "svgKeccak": "0x7f832730fe7ad6e4abc1d4576809dc15fff98fef84ba51f6673c4276404ec51c"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 642x380",
+        "squiggle 0,420 642x980",
+        "lines 682,0 550x965",
+        "solid 682,1005 550x395",
+        "solid 1272,0 848x394",
+        "dots 1272,434 848x966"
+      ],
+      "svgBytes": 9164,
+      "svgKeccak": "0x949480436c108ebbb09bc59af157459478b0211f35a18a09ecf76c90bdc39372"
+    },
+    {
+      "seed": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "squiggle 0,0 579x965",
+        "solid 0,1005 579x395",
+        "solid 619,0 715x557",
+        "dots 619,597 715x803",
+        "hatch 1374,0 746x843",
+        "lines 1374,883 746x517"
+      ],
+      "svgBytes": 6682,
+      "svgKeccak": "0xf9d85307492fd6e317426fc2bc3b4d9eb1736a8c8dee8d02ccc321699e33f10b"
+    },
+    {
+      "seed": "0x000000000000000000000000000000000000000000000000000000000000000b",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 733x571",
+        "lines 0,611 733x789",
+        "outline 773,0 725x598",
+        "dots 773,638 725x762",
+        "hatch 1538,0 582x598",
+        "squiggle 1538,638 582x762"
+      ],
+      "svgBytes": 6722,
+      "svgKeccak": "0x0b76a7a572427876271f0d3996bca506b840974fdb982558bc6c71af61966570"
+    },
+    {
+      "seed": "0x1261dd6910a4d89781cb404202af3a936e6e94cc664b1c90f124312e2565ebfc",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 807x380",
+        "hatch 0,420 807x980",
+        "squiggle 847,0 545x775",
+        "lines 847,815 545x585",
+        "dots 1432,0 688x639",
+        "outline 1432,679 688x721"
+      ],
+      "svgBytes": 5620,
+      "svgKeccak": "0xddcce70534bd2e29d7e6762d951da6225bbcd8748f74dd8c59aaf2d285b8492c"
+    },
+    {
+      "seed": "0x4db8eaf2c50287db44f42646b39588de2eb189612a977a6b58a9540fd7b7b77f",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "squiggle 0,0 586x884",
+        "hatch 0,924 586x476",
+        "solid 626,0 790x421",
+        "outline 626,461 790x939",
+        "lines 1456,0 664x394",
+        "solid 1456,434 664x966"
+      ],
+      "svgBytes": 1428,
+      "svgKeccak": "0x92aa22f0f30eb430a416038f75589fc769dcf9bb61b909e5c0aacff78781f48b"
+    },
+    {
+      "seed": "0x839b77f0a829d86a9e311978cc16bbe2519c8c6c6babfa438570177b6bd5090c",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 614x489",
+        "squiggle 0,529 614x871",
+        "outline 654,0 685x462",
+        "hatch 654,502 685x898",
+        "dots 1379,0 741x707",
+        "solid 1379,747 741x653"
+      ],
+      "svgBytes": 6320,
+      "svgKeccak": "0x568286c3e510580b12bc8797fad7456f240908f53e62b9671c71d4ed42f0aaa0"
+    },
+    {
+      "seed": "0x7291b08a12bd45700dfb7b124e6cc9b85a3ed6dd21294f2e43a2f19b94274659",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 708x775",
+        "solid 0,815 708x585",
+        "squiggle 748,0 708x707",
+        "lines 748,747 708x653",
+        "outline 1496,0 624x584",
+        "hatch 1496,624 624x776"
+      ],
+      "svgBytes": 1711,
+      "svgKeccak": "0xacd525f47eee0d7e3395e7144c7fb828cd305835d87240526af83f213240861c"
+    },
+    {
+      "seed": "0xa77fde1a1cb27773597a4cd86a2ed6caaddae32720477d2c1531a6488f10d826",
+      "width": 2120,
+      "lucky": true,
+      "blocks": [
+        "squiggle 0,0 654x992",
+        "hatch 0,1032 654x368",
+        "dots 694,0 705x503",
+        "solid 694,543 705x857",
+        "outline 1439,0 681x571",
+        "solid 1439,611 681x789"
+      ],
+      "svgBytes": 4339,
+      "svgKeccak": "0x8ebdf92bbf095651b46e65ac8800222adb94ec0c0be09eb6b47176397499f66d"
+    },
+    {
+      "seed": "0xa041cda284bfa7566c24b38c2b81a23ba62514280044c2480ab56fcf59f6926a",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 663x707",
+        "solid 0,747 663x653",
+        "solid 703,0 754x557",
+        "squiggle 703,597 754x803",
+        "dots 1497,0 623x367",
+        "lines 1497,407 623x993"
+      ],
+      "svgBytes": 3373,
+      "svgKeccak": "0x5ade2fb59565c427c036caf4cbc7eaf6756e07e9a0a64ca4ad59e843117b7530"
+    },
+    {
+      "seed": "0xfe10d364bcd142306c71fd63bad6029138d30990e83acec34455cb4f07235824",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 695x788",
+        "lines 0,828 695x572",
+        "hatch 735,0 707x584",
+        "dots 735,624 707x776",
+        "squiggle 1482,0 638x748",
+        "solid 1482,788 638x612"
+      ],
+      "svgBytes": 6204,
+      "svgKeccak": "0xb7f4fc355b3c4639d544e0f4c68c2c5ed50b96d2bf796e75ad5751a6e5603544"
+    },
+    {
+      "seed": "0x16822131d5ef0636af469507d4c932b0a10d56bf44585f92d7adc4c63d60d1b8",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "dots 0,0 660x380",
+        "outline 0,420 660x980",
+        "lines 700,0 673x489",
+        "solid 700,529 673x871",
+        "hatch 1413,0 707x503",
+        "squiggle 1413,543 707x857"
+      ],
+      "svgBytes": 3845,
+      "svgKeccak": "0x73aaa245280438403ba2ab80ae69e55543163fc8d8b3ffcebc6cd6ca06699e0d"
+    },
+    {
+      "seed": "0x7ed8b5d248de143c4f2ae2d87a3431cab172eb45754ed1999c362be242de3911",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 577x965",
+        "lines 0,1005 577x395",
+        "dots 617,0 800x856",
+        "solid 617,896 800x504",
+        "hatch 1457,0 663x476",
+        "squiggle 1457,516 663x884"
+      ],
+      "svgBytes": 7811,
+      "svgKeccak": "0x01c8b19e2e9b467d383d5469178a47bda314684cbb74bd1a6bb6ccd0b9296f40"
+    },
+    {
+      "seed": "0xcad03818d1b76e63ab2b68c5eea1fe2e49c02a7653ca79bd03e7aa0653dcc94c",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 565x408",
+        "dots 0,448 565x952",
+        "solid 605,0 794x666",
+        "outline 605,706 794x694",
+        "hatch 1439,0 681x476",
+        "squiggle 1439,516 681x884"
+      ],
+      "svgBytes": 6196,
+      "svgKeccak": "0x1025a28aae9b856900fd317759fc4c723c8f2b6a3053c397fb763138acc0193b"
+    },
+    {
+      "seed": "0x1f04a4d3aebaad1cf2c6a166e32b3225710154d4b7a1620a6ce25b0fa627ad19",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "dots 0,0 578x408",
+        "hatch 0,448 578x952",
+        "squiggle 618,0 646x965",
+        "lines 618,1005 646x395",
+        "solid 1304,0 816x870",
+        "solid 1304,910 816x490"
+      ],
+      "svgBytes": 3408,
+      "svgKeccak": "0x6b7807af0d35c8e3500af423eef8f7b132655c55e9839b5d2755717a02665ea1"
+    },
+    {
+      "seed": "0x7e94fe9ec8d31b4f31d2b268d6b542804c6e24195f5d8d850fe31436a27ae675",
+      "width": 2120,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 587x938",
+        "hatch 0,978 587x422",
+        "solid 627,0 652x911",
+        "outline 627,951 652x449",
+        "squiggle 1319,0 801x938",
+        "solid 1319,978 801x422"
+      ],
+      "svgBytes": 1532,
+      "svgKeccak": "0xe9f0bb8c730267ccf9adf614cff49c1567f83cbdb5db438d7463d988542745b1"
+    },
+    {
+      "seed": "0xdc8f45769c95f730be6d369b5ab2ba23970c685ba7cbe98cda85e316e4ae5f59",
+      "width": 2120,
+      "lucky": true,
+      "blocks": [
+        "outline 0,0 550x544",
+        "solid 0,584 550x816",
+        "dots 590,0 832x476",
+        "lines 590,516 832x884",
+        "solid 1462,0 658x476",
+        "squiggle 1462,516 658x884"
+      ],
+      "svgBytes": 4386,
+      "svgKeccak": "0x164e33be4cc22e65797de4f9512aacc0fbd34bc4791c71f80c37c0dd8618b440"
+    },
+    {
+      "seed": "0x32abac030bf6b801c148d462242fd4be80f3811caa82d148f3fb152784bb879a",
+      "width": 2120,
+      "lucky": true,
+      "blocks": [
+        "squiggle 0,0 666x802",
+        "solid 0,842 666x558",
+        "dots 706,0 844x693",
+        "hatch 706,733 844x667",
+        "lines 1590,0 530x666",
+        "outline 1590,706 530x694"
+      ],
+      "svgBytes": 7095,
+      "svgKeccak": "0x1ba4fefd6feb1d7a1f9fc672368c60b406e4560f9dd97b8e951500f35023ad56"
+    },
+    {
+      "seed": "0x920a1b64384635acb534cdfdd2bce7fcdc5c6e82f3d9846ce748e39cd2f9f4fd",
+      "width": 2120,
+      "lucky": true,
+      "blocks": [
+        "outline 0,0 682x435",
+        "lines 0,475 682x925",
+        "solid 722,0 641x639",
+        "squiggle 722,679 641x721",
+        "solid 1403,0 717x870",
+        "dots 1403,910 717x490"
+      ],
+      "svgBytes": 4360,
+      "svgKeccak": "0x0d6e4a50102aa723009b765b66a095bc7244888e17d18374f9c0642d56a009a3"
+    },
+    {
+      "seed": "0xabbffadfde9b26cc72348f9a1d1e58ed19c691a05933cc98829297b9a5d151a2",
+      "width": 2120,
+      "lucky": true,
+      "blocks": [
+        "dots 0,0 655x612",
+        "outline 0,652 655x748",
+        "hatch 695,0 649x380",
+        "squiggle 695,420 649x980",
+        "solid 1384,0 736x516",
+        "lines 1384,556 736x844"
+      ],
+      "svgBytes": 4991,
+      "svgKeccak": "0xe63740eb899a3ed8e49029fce36e9e1c082705af11528adebdbc4bfa78e5c6c7"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 395x598",
+        "hatch 0,638 395x762",
+        "lines 435,0 542x571",
+        "dots 435,611 542x789",
+        "squiggle 1017,0 503x856",
+        "solid 1017,896 503x504"
+      ],
+      "svgBytes": 5577,
+      "svgKeccak": "0x5bb1189c3df9c49c98224dd2412d5edebd83fd72983e6b0ea1fd32af51a6e491"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 499x652",
+        "hatch 0,692 499x708",
+        "solid 539,0 487x489",
+        "lines 539,529 487x871",
+        "outline 1066,0 454x394",
+        "squiggle 1066,434 454x966"
+      ],
+      "svgBytes": 1641,
+      "svgKeccak": "0xf8014bbe1c22600f2dac1593dcb605f3b1f67e9b5a57045a0cf8993fdb9d1308"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "hatch 0,0 435x856",
+        "lines 0,896 435x504",
+        "squiggle 475,0 480x666",
+        "outline 475,706 480x694",
+        "solid 995,0 525x748",
+        "dots 995,788 525x612"
+      ],
+      "svgBytes": 4352,
+      "svgKeccak": "0xcbac553aefd707699727076c873b4d30b041d425cd22fd0609d15285bdbbc139"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 478x584",
+        "squiggle 0,624 478x776",
+        "lines 518,0 553x884",
+        "hatch 518,924 553x476",
+        "outline 1111,0 409x421",
+        "dots 1111,461 409x939"
+      ],
+      "svgBytes": 4836,
+      "svgKeccak": "0xb234f20130f96fca507e8cd2520ae888fefbf463939c531c4508219cb647c289"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 487x448",
+        "dots 0,488 487x912",
+        "lines 527,0 504x829",
+        "solid 527,869 504x531",
+        "hatch 1071,0 449x408",
+        "squiggle 1071,448 449x952"
+      ],
+      "svgBytes": 5690,
+      "svgKeccak": "0xe693e8ea74edf6311d76b8ce38308e87b09f9056b755ca3e0330b248b2c0d8ad"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 537x802",
+        "hatch 0,842 537x558",
+        "solid 577,0 468x544",
+        "squiggle 577,584 468x816",
+        "lines 1085,0 435x367",
+        "dots 1085,407 435x993"
+      ],
+      "svgBytes": 5432,
+      "svgKeccak": "0xdb1425d7515a140181789761e431c5dfabf38b54d9ac209f7b082d7db9847e84"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000006",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 406x489",
+        "hatch 0,529 406x871",
+        "lines 446,0 406x380",
+        "dots 446,420 406x980",
+        "solid 892,0 628x503",
+        "squiggle 892,543 628x857"
+      ],
+      "svgBytes": 4846,
+      "svgKeccak": "0x6497e8b487c469d9fdfc295bab1aae33b04279c734cdf4be9661d4c1dd6a0f49"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 493x421",
+        "squiggle 0,461 493x939",
+        "dots 533,0 488x584",
+        "solid 533,624 488x776",
+        "lines 1061,0 459x408",
+        "solid 1061,448 459x952"
+      ],
+      "svgBytes": 3529,
+      "svgKeccak": "0xad6d631caaada0725b1b74a1a77951affcf9006032a7b62aaaa87e2863e11e3f"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000008",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "hatch 0,0 545x503",
+        "squiggle 0,543 545x857",
+        "dots 585,0 466x761",
+        "solid 585,801 466x599",
+        "lines 1091,0 429x788",
+        "solid 1091,828 429x572"
+      ],
+      "svgBytes": 4366,
+      "svgKeccak": "0x5222a9804efcfa48ff6277c5e58d93f1364dcbfa4ba7a7194fe482462b1c0e1c"
+    },
+    {
+      "seed": "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 453x380",
+        "lines 0,420 453x980",
+        "solid 493,0 388x965",
+        "solid 493,1005 388x395",
+        "dots 921,0 599x394",
+        "squiggle 921,434 599x966"
+      ],
+      "svgBytes": 3089,
+      "svgKeccak": "0x64f4734a737afb5f094049df3d6a341b47f80f5c0844da699f3b06ba6ecc4b4b"
+    },
+    {
+      "seed": "0x000000000000000000000000000000000000000000000000000000000000000a",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 409x965",
+        "solid 0,1005 409x395",
+        "dots 449,0 505x557",
+        "squiggle 449,597 505x803",
+        "hatch 994,0 526x843",
+        "lines 994,883 526x517"
+      ],
+      "svgBytes": 4056,
+      "svgKeccak": "0xa5c918f49861468a90a05122f5268176240cb7db2cc1d8ccd27b8ad387dafc15"
+    },
+    {
+      "seed": "0x000000000000000000000000000000000000000000000000000000000000000b",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 517x571",
+        "lines 0,611 517x789",
+        "outline 557,0 512x598",
+        "squiggle 557,638 512x762",
+        "dots 1109,0 411x598",
+        "hatch 1109,638 411x762"
+      ],
+      "svgBytes": 3554,
+      "svgKeccak": "0xa3b440bfa927e9bce77ce665d6c7d4583c2a5226c890e5f1a623eeeee8c1839c"
+    },
+    {
+      "seed": "0x1261dd6910a4d89781cb404202af3a936e6e94cc664b1c90f124312e2565ebfc",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 570x380",
+        "hatch 0,420 570x980",
+        "lines 610,0 385x775",
+        "dots 610,815 385x585",
+        "outline 1035,0 485x639",
+        "squiggle 1035,679 485x721"
+      ],
+      "svgBytes": 3628,
+      "svgKeccak": "0x8ac1c435743d287f21e4c1d0fdde3290ff6a4635a33efd2528d233b6c3f0730b"
+    },
+    {
+      "seed": "0x4db8eaf2c50287db44f42646b39588de2eb189612a977a6b58a9540fd7b7b77f",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "hatch 0,0 414x884",
+        "solid 0,924 414x476",
+        "outline 454,0 558x421",
+        "squiggle 454,461 558x939",
+        "lines 1052,0 468x394",
+        "solid 1052,434 468x966"
+      ],
+      "svgBytes": 1448,
+      "svgKeccak": "0xdaa317103c9b5686bab3f28f7e506b31e3081fcba448410a6c6b3f442729e8ea"
+    },
+    {
+      "seed": "0x839b77f0a829d86a9e311978cc16bbe2519c8c6c6babfa438570177b6bd5090c",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 433x489",
+        "outline 0,529 433x871",
+        "hatch 473,0 484x462",
+        "squiggle 473,502 484x898",
+        "dots 997,0 523x707",
+        "solid 997,747 523x653"
+      ],
+      "svgBytes": 4490,
+      "svgKeccak": "0x6dcdc4d899f95be444a903555efa588251a4768525601abc0e10c6b5cab67f50"
+    },
+    {
+      "seed": "0x7291b08a12bd45700dfb7b124e6cc9b85a3ed6dd21294f2e43a2f19b94274659",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 500x775",
+        "solid 0,815 500x585",
+        "squiggle 540,0 500x707",
+        "lines 540,747 500x653",
+        "outline 1080,0 440x584",
+        "hatch 1080,624 440x776"
+      ],
+      "svgBytes": 1627,
+      "svgKeccak": "0x28f578eed2bab42c8b1704e53e749493662befd5965dbd5a30897effdd3361ed"
+    },
+    {
+      "seed": "0xa77fde1a1cb27773597a4cd86a2ed6caaddae32720477d2c1531a6488f10d826",
+      "width": 1520,
+      "lucky": true,
+      "blocks": [
+        "squiggle 0,0 461x992",
+        "hatch 0,1032 461x368",
+        "dots 501,0 498x503",
+        "solid 501,543 498x857",
+        "outline 1039,0 481x571",
+        "solid 1039,611 481x789"
+      ],
+      "svgBytes": 3407,
+      "svgKeccak": "0x3d4582d03102f6e1daaaad80c2b093ece028c2599aa673f8f5a97f0bba0f2347"
+    },
+    {
+      "seed": "0xa041cda284bfa7566c24b38c2b81a23ba62514280044c2480ab56fcf59f6926a",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 468x707",
+        "solid 0,747 468x653",
+        "solid 508,0 532x557",
+        "squiggle 508,597 532x803",
+        "dots 1080,0 440x367",
+        "lines 1080,407 440x993"
+      ],
+      "svgBytes": 2724,
+      "svgKeccak": "0xdba28f78a98e75eb32d23faddea237868f3ba0277b542f18709b2271bb411e36"
+    },
+    {
+      "seed": "0xfe10d364bcd142306c71fd63bad6029138d30990e83acec34455cb4f07235824",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "solid 0,0 490x788",
+        "lines 0,828 490x572",
+        "hatch 530,0 499x584",
+        "dots 530,624 499x776",
+        "squiggle 1069,0 451x748",
+        "solid 1069,788 451x612"
+      ],
+      "svgBytes": 4807,
+      "svgKeccak": "0x570d596abd88a1102bad7d5b26d2115e698888b9da0fba4d0ed2b13cd8afcca5"
+    },
+    {
+      "seed": "0x16822131d5ef0636af469507d4c932b0a10d56bf44585f92d7adc4c63d60d1b8",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "dots 0,0 466x380",
+        "outline 0,420 466x980",
+        "lines 506,0 475x489",
+        "solid 506,529 475x871",
+        "hatch 1021,0 499x503",
+        "squiggle 1021,543 499x857"
+      ],
+      "svgBytes": 2965,
+      "svgKeccak": "0x37c85d70a7286170e8daf1bce2fc4265fb85a7ad6a03d758dbc930333505d3f7"
+    },
+    {
+      "seed": "0x7ed8b5d248de143c4f2ae2d87a3431cab172eb45754ed1999c362be242de3911",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "outline 0,0 407x965",
+        "lines 0,1005 407x395",
+        "squiggle 447,0 564x856",
+        "dots 447,896 564x504",
+        "solid 1051,0 469x476",
+        "hatch 1051,516 469x884"
+      ],
+      "svgBytes": 4140,
+      "svgKeccak": "0xc4cd601b33bbbb06e3e07156dcc3d7c231ec53ee857edcd40f336168fbec569c"
+    },
+    {
+      "seed": "0xcad03818d1b76e63ab2b68c5eea1fe2e49c02a7653ca79bd03e7aa0653dcc94c",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 399x408",
+        "dots 0,448 399x952",
+        "solid 439,0 560x666",
+        "squiggle 439,706 560x694",
+        "outline 1039,0 481x476",
+        "hatch 1039,516 481x884"
+      ],
+      "svgBytes": 4746,
+      "svgKeccak": "0x7c978279288c8ff88134fe91bec7cfa1607f3ecd585c1c42cc0a9aed8ebfbc4c"
+    },
+    {
+      "seed": "0x1f04a4d3aebaad1cf2c6a166e32b3225710154d4b7a1620a6ce25b0fa627ad19",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "dots 0,0 408x408",
+        "hatch 0,448 408x952",
+        "lines 448,0 456x965",
+        "solid 448,1005 456x395",
+        "squiggle 944,0 576x870",
+        "solid 944,910 576x490"
+      ],
+      "svgBytes": 2901,
+      "svgKeccak": "0x103b7676cb99d5edf750aea879df819445dfc4c64dd468527db207a2de9abe42"
+    },
+    {
+      "seed": "0x7e94fe9ec8d31b4f31d2b268d6b542804c6e24195f5d8d850fe31436a27ae675",
+      "width": 1520,
+      "lucky": false,
+      "blocks": [
+        "lines 0,0 414x938",
+        "hatch 0,978 414x422",
+        "solid 454,0 460x911",
+        "outline 454,951 460x449",
+        "squiggle 954,0 566x938",
+        "solid 954,978 566x422"
+      ],
+      "svgBytes": 1465,
+      "svgKeccak": "0x72a12de78c2d2bbda570d824bf9012fecb7b8b2537ef3a98bb21f2c1a14dac6e"
+    },
+    {
+      "seed": "0xdc8f45769c95f730be6d369b5ab2ba23970c685ba7cbe98cda85e316e4ae5f59",
+      "width": 1520,
+      "lucky": true,
+      "blocks": [
+        "outline 0,0 388x544",
+        "solid 0,584 388x816",
+        "dots 428,0 587x476",
+        "squiggle 428,516 587x884",
+        "lines 1055,0 465x476",
+        "solid 1055,516 465x884"
+      ],
+      "svgBytes": 3246,
+      "svgKeccak": "0xfadf0cb8c1aa192f5f149b15f7d9366979019fe23e7f293d46afc26b3fe101d3"
+    },
+    {
+      "seed": "0x32abac030bf6b801c148d462242fd4be80f3811caa82d148f3fb152784bb879a",
+      "width": 1520,
+      "lucky": true,
+      "blocks": [
+        "solid 0,0 470x802",
+        "dots 0,842 470x558",
+        "squiggle 510,0 596x693",
+        "hatch 510,733 596x667",
+        "lines 1146,0 374x666",
+        "outline 1146,706 374x694"
+      ],
+      "svgBytes": 3853,
+      "svgKeccak": "0xa27b1e78e217945593529ce65c2df2dde430854a4f4aca690b7e458d021689e1"
+    },
+    {
+      "seed": "0x920a1b64384635acb534cdfdd2bce7fcdc5c6e82f3d9846ce748e39cd2f9f4fd",
+      "width": 1520,
+      "lucky": true,
+      "blocks": [
+        "outline 0,0 481x435",
+        "lines 0,475 481x925",
+        "solid 521,0 452x639",
+        "squiggle 521,679 452x721",
+        "solid 1013,0 507x870",
+        "dots 1013,910 507x490"
+      ],
+      "svgBytes": 3481,
+      "svgKeccak": "0x048eed99f3d7ae421ff4ea18915f4ee365537361d2b5b0359525563354d52291"
+    },
+    {
+      "seed": "0xabbffadfde9b26cc72348f9a1d1e58ed19c691a05933cc98829297b9a5d151a2",
+      "width": 1520,
+      "lucky": true,
+      "blocks": [
+        "dots 0,0 463x612",
+        "outline 0,652 463x748",
+        "hatch 503,0 458x380",
+        "squiggle 503,420 458x980",
+        "solid 1001,0 519x516",
+        "lines 1001,556 519x844"
+      ],
+      "svgBytes": 3876,
+      "svgKeccak": "0xa4481f03921d012bd533feb286cbbbe26fb761532b9db0a8ffe934a0d0e06d6c"
+    }
+  ]
+}
