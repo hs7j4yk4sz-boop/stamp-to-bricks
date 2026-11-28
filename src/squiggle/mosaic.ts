@@ -55,11 +55,11 @@ export function mosaicPicture(curve: Curve, scale: Scale): MosaicPicture {
   return { w: W, h: H, cells, last, k, stroke: curve.stroke * k };
 }
 
-interface Rect { x: number; z: number; w: number; d: number; c: number; fixed?: boolean }
+export interface Rect { x: number; z: number; w: number; d: number; c: number; fixed?: boolean }
 /** a base plate seam: the pairs of cells facing each other across it, and how many tiles must cross it */
-interface Seam { pairs: [number, number][]; vertical: boolean; at: number; need: number }
+export interface Seam { pairs: [number, number][]; vertical: boolean; at: number; need: number }
 /** base plate layout: where the columns of plates are cut along x, and each column's plates along z */
-interface Layout { xs: number[]; zs: number[][] }
+export interface Layout { xs: number[]; zs: number[][] }
 
 /** plate sides that come 16 long in black (2×16, 6×16, 8×16, 16×16): any two of them make a plate */
 const SIDES = [2, 6, 8, PLATE];
@@ -82,10 +82,10 @@ function seamsOf(W: number, L: Layout): Seam[] {
   return out;
 }
 /** pairs of each seam held by one tile */
-const bridgedBy = (seams: Seam[], own: ArrayLike<number>) => seams.map(s => s.pairs.filter(([a, b]) => own[a] === own[b]).length);
+export const bridgedBy = (seams: Seam[], own: ArrayLike<number>) => seams.map(s => s.pairs.filter(([a, b]) => own[a] === own[b]).length);
 
 /** Tile the whole picture. `pre` = pieces placed first (the nameplate). */
-function tilePicture(pic: MosaicPicture, layout: Layout, seams: Seam[], pre: Rect[], quick = false) {
+function tilePicture(pic: MosaicPicture, layout: Layout, seams: Seam[], pre: Rect[], quick = false, bg = BLACK) {
   const { w: W, h: H, cells: col } = pic;
   const owner = new Int32Array(W * H).fill(-1), rects: (Rect | null)[] = [];
   const sizeCache = new Map<number, [number, number][]>();
@@ -306,7 +306,7 @@ function tilePicture(pic: MosaicPicture, layout: Layout, seams: Seam[], pre: Rec
     if (round === 4) break;
     let again = false;
     bridgedBy(seams, owner).forEach((n, s) => { count[s] = n; });
-    for (let i = 0; i < rects.length; i++) { const t = rects[i]; if (t && t.w * t.d === 1 && !t.fixed && t.c !== BLACK && fewer(i)) again = true; }
+    for (let i = 0; i < rects.length; i++) { const t = rects[i]; if (t && t.w * t.d === 1 && !t.fixed && t.c !== bg && fewer(i)) again = true; }
     if (!again) break;
   }
   return { rects: rects.filter((r): r is Rect => !!r), bridged: bridgedBy(seams, owner) };
@@ -320,9 +320,9 @@ const CELL = 4, TRIES = 3;
  * them were bridged (read from the picture, before tiling), plus a quarter per plate: for every offset
  * of the columns of plates, the row offsets column by column (each column's own) that do best.
  */
-function layouts(pic: MosaicPicture, np: Rect): { layout: Layout; est: number }[] {
+function layouts(pic: MosaicPicture, pre: Rect[]): { layout: Layout; est: number }[] {
   const { w: W, h: H } = pic, col = [...pic.cells];
-  for (let i = 0; i < np.w; i++) for (let j = 0; j < np.d; j++) col[np.x + i + (np.z + j) * W] = -1;
+  for (const np of pre) for (let i = 0; i < np.w; i++) for (let j = 0; j < np.d; j++) col[np.x + i + (np.z + j) * W] = -1;
   /** crossings a seam would lack; a pair half under the nameplate cannot be recoloured into one */
   const lack = (pairs: [number, number][]) => {
     let same = 0, fix = 0;
@@ -367,17 +367,17 @@ function layouts(pic: MosaicPicture, np: Rect): { layout: Layout; est: number }[
  * other: first the cells whose change leaves the other seams' matching pairs alone (at a corner, two
  * seams used to take turns flipping one cell), and never the same cell twice.
  */
-function tileOnBase(pic: MosaicPicture, np: Rect) {
+export function tileOnBase(pic: MosaicPicture, pre: Rect[], bg = BLACK, recolour = true) {
   const plates = (L: Layout) => L.zs.reduce((n, z) => n + z.length - 1, 0);
   const settle = (layout: Layout) => {
     const p = { ...pic, cells: [...pic.cells], last: Int32Array.from(pic.last) }, seams = seamsOf(pic.w, layout);
-    const run = () => { const t = tilePicture(p, layout, seams, [np], true); return { ...t, short: seams.reduce((n, s, i) => n + Math.max(0, s.need - t.bridged[i]), 0) }; };
+    const run = () => { const t = tilePicture(p, layout, seams, pre, true, bg); return { ...t, short: seams.reduce((n, s, i) => n + Math.max(0, s.need - t.bridged[i]), 0) }; };
     let t = run();
     const moved = new Set<number>(), across = new Map<number, number[]>();
     for (const s of seams) for (const [a, b] of s.pairs) { across.set(a, [...across.get(a) ?? [], b]); across.set(b, [...across.get(b) ?? [], a]); }
     /** matching pairs across the seams that recolouring `from` would break */
     const loss = (from: number, to: number) => across.get(from)!.filter(q => q !== to && p.cells[q] === p.cells[from]).length;
-    for (let round = 0; t.short && round < 6; round++) {
+    for (let round = 0; recolour && t.short && round < 6; round++) {
       seams.forEach((s, i) => {
         let lack = s.need - t.bridged[i];
         if (lack <= 0) return;
@@ -401,7 +401,7 @@ function tileOnBase(pic: MosaicPicture, np: Rect) {
   };
   const xs = cuts(pic.w, 0), grid = { xs, zs: xs.slice(1).map(() => cuts(pic.h, 0)) }, seen = new Set([JSON.stringify(grid)]);
   let best = settle(grid);
-  if (best.cost > plates(grid) / CELL) for (const { layout, est } of layouts(pic, np).slice(0, TRIES)) {
+  if (best.cost > plates(grid) / CELL) for (const { layout, est } of layouts(pic, pre).slice(0, TRIES)) {
     if (est >= best.cost) break;
     if (seen.has(JSON.stringify(layout))) continue;
     seen.add(JSON.stringify(layout));
@@ -409,14 +409,14 @@ function tileOnBase(pic: MosaicPicture, np: Rect) {
     if (t.cost < best.cost) best = t;
   }
   const { layout, seams, p, recoloured } = best;
-  return { layout, seams, ...tilePicture(p, layout, seams, [np]), cells: p.cells, recoloured };
+  return { layout, seams, ...tilePicture(p, layout, seams, pre, false, bg), cells: p.cells, recoloured };
 }
 
 export function buildMosaic(curve: Curve, scale: Scale, meta: { id: number; hash: string }): SqModel {
   const pic = mosaicPicture(curve, scale), { w: W, h: H } = pic;
   // the nameplate: a black 2×6 tile in the bottom-right corner of the margin
   const np: Rect = { x: W - NAMEPLATE[0], z: 0, w: NAMEPLATE[0], d: NAMEPLATE[1], c: BLACK };
-  const { layout: { xs, zs }, seams, rects, cells, recoloured } = tileOnBase(pic, np);
+  const { layout: { xs, zs }, seams, rects, cells, recoloured } = tileOnBase(pic, [np]);
   const pieces: Piece[] = [], steps: number[][] = [[]];
   const base = xs.slice(0, -1).flatMap((x, i) => zs[i].slice(0, -1).map((z, j) => ({ x, z, w: xs[i + 1] - x, d: zs[i][j + 1] - z })));
   for (const { x, z, w, d } of base.sort((a, b) => a.z - b.z || a.x - b.x)) {
