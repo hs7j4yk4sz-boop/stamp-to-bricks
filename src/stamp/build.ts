@@ -9,11 +9,14 @@ import { summarize, type SqModel } from '../squiggle/model';
 import { layout } from './layout';
 import { NONE, PAPER, stampPicture, type Size } from './picture';
 
-const BAND = 8;
+// John (28/11): the base shows only through the perforation, in Light Bluish Gray
+const BAND = 8, GREY = 86;
 export interface StampOptions { size?: Size; base?: number }
 
+const checksFloating = (pieces: Piece[]) => checkModel(pieces, { root: (_, i) => i === 0 }).floating;
+
 export function buildStamp(stamp: { number: number; seed: string }, opt: StampOptions = {}): SqModel & { recoloured: number; weakest: number } {
-  const n = opt.size ?? 64, baseColor = opt.base ?? PAPER;
+  const n = opt.size ?? 64, baseColor = opt.base ?? GREY;
   const { comp } = layout(BigInt(stamp.seed));
   const pic = stampPicture(comp, stamp.number, n);
   // picture rows run from the top; the model's z runs from the front (bottom of the stamp)
@@ -25,7 +28,7 @@ export function buildStamp(stamp: { number: number; seed: string }, opt: StampOp
     if (cells[k] === NONE || pic.round[at(x, z)]) pre.push({ x, z, w: 1, d: 1, c: cells[k] });
   }
   const mp: MosaicPicture = { w: n, h: n, cells, last: Int32Array.from(cells, c => (c === PAPER || c === NONE ? -1 : 0)), k: 1, stroke: 1 };
-  const { layout: { xs, zs }, seams, rects, cells: after, recoloured } = tileOnBase(mp, pre, PAPER, false);
+  const { layout: { xs, zs }, seams, rects, recoloured } = tileOnBase(mp, pre, PAPER, false);
 
   const pieces: Piece[] = [], steps: number[][] = [[]];
   const base = xs.slice(0, -1).flatMap((x, i) => zs[i].slice(0, -1).map((z, j) => ({ x, z, w: xs[i + 1] - x, d: zs[i][j + 1] - z })));
@@ -65,15 +68,17 @@ export function buildStamp(stamp: { number: number; seed: string }, opt: StampOp
     rules: [
       { name: 'Every stud covered', ok: !bare && !overlap && plateArea === n * n,
         detail: !bare && !overlap ? `Tiles cover the ${n}×${n} stamp, except the ${holes} perforation studs left open` : `${plural(bare, 'stud')} left bare, ${overlap} covered twice` },
-      { name: 'Base plates held together', ok: !short,
-        detail: !short ? `Tiles cross every joint between the ${steps[0].length} base plates, along at least half its length` : `${plural(short, 'joint')} crossed along less than half`},
-      { name: 'Art unchanged', ok: !recoloured,
-        detail: !recoloured ? 'Every stud has the colour of the stamp' : `${plural(recoloured, 'stud')} recoloured so a tile can cross a base plate joint` },
+      // John (28/11): the art is never recoloured to help a joint; a joint under a striped block is weaker
+      { name: 'Base plates held together', ok: !checksFloating(pieces),
+        detail: !short ? `Tiles cross every joint between the ${steps[0].length} base plates, along at least half its length`
+          : `Every base plate is held by tiles; ${plural(short, 'joint')} under striped blocks ${short === 1 ? 'is' : 'are'} held by fewer tiles` },
+      { name: 'Art unchanged', ok: !recoloured && !wrong,
+        detail: !recoloured && !wrong ? 'Every stud has the colour of the stamp' : `${plural(recoloured + wrong, 'stud')} not in the stamp's colour` },
     ],
   };
-  void wrong; void after;
   const s = summarize(pieces, 'table');
   const notes: string[] = [];
+  if (short) notes.push('A striped block runs across a joint between base plates, so fewer tiles hold it there: keep the stamp flat, or in a frame, rather than lifting it by one corner.');
   const missing = s.bom.filter(l => !elementId(l.part, l.color));
   if (missing.length) notes.push(`Not sold by LEGO Pick a Brick: ${missing.map(l => `${l.name} ${l.colorName}`).join(', ')}.`);
   return {

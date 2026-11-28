@@ -23,9 +23,22 @@ Credit: "after ABX Stamps by Art Blocks"; never presented as made or endorsed by
 - Squiggle: thin 1-stud line, enlarged to 85% of its block's shorter side.
 - Title band: left blank (no "Art Blocks" text on the build).
 
+## Stage 2 — pieces (done, `src/stamp/build.ts`)
+
+- Reuses the Squiggle mosaic placer (`tileOnBase` in `src/squiggle/mosaic.ts`, now exported, with fixed
+  pre-placed cells, a background colour and recolouring as a switch): base plates (16×16 and strips,
+  staggered so tiles cross the joints), one layer of tiles merged into the largest sold sizes, dots =
+  round 1×1 plates 6141 (with a stud), perforation gaps left open on the base plate.
+- All 600 claimed stamps: 0 collisions, 0 floating, art exact, every part sold on Pick a Brick.
+  731–940 pieces (median 837), ~€169–184 (median 174), 1.05 kg, 51.2 cm square.
+- `scripts/stamp-pieces.ts <numbers…>` → `out/stamp-pieces.png` (real stamp next to its pieces, top view).
+
+## Decisions taken by John (2026-11-28, stage 2)
+
+- Art is never recoloured. 181 stamps have a joint under a striped block held by fewer tiles: the site
+  says to keep those flat or framed. No hidden second plate layer (it would add ~€65).
+- Base plates in Light Bluish Gray (86): they show only through the perforation.
+
 ## Next
 
-- Stage 2: pieces. Base plates + one layer of tiles merged into the largest pieces each colour allows
-  (reuse `src/core/tile.ts`, seams bridged, 0 floating), round 1×1 tiles for dots, perforation gaps
-  shown against a base colour to choose. Parts list, Pick a Brick CSV, cost.
-- Then the site (type a stamp #), 3D view, booklet, video, as in Squiggle to Bricks.
+- Stage 3: the site (type a stamp #), 3D view, booklet, video, Pick a Brick CSV, as in Squiggle to Bricks.

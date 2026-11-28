@@ -9,7 +9,7 @@ import { COLOR_BY_ID } from '../src/core/palette';
 const API = 'https://stamps.abx.io/api/stamps';
 const CELL = 640, PAD = 24, BG = [236, 232, 224];
 const args = process.argv.slice(2), nums = args.filter(a => /^\d+$/.test(a)).map(Number);
-const base = Number(args.find(a => a.startsWith('--base='))?.slice(7) ?? 1);
+const base = Number(args.find(a => a.startsWith('--base='))?.slice(7) ?? 86);
 const stamps = JSON.parse(readFileSync('test/fixtures/stamps/stamps-600.json', 'utf8')) as { number: number; seed: string }[];
 const out = new PNG({ width: PAD + (CELL + PAD) * 2, height: PAD + (CELL + PAD) * nums.length });
 for (let i = 0; i < out.data.length; i += 4) out.data.set([...BG, 255], i);
@@ -63,4 +63,4 @@ for (const [row, n] of nums.entries()) {
   console.log(`#${n}: ${m.pieces.length} pieces, ~${m.cost.toFixed(0)} EUR, ${(m.grams / 1000).toFixed(2)} kg, ${m.dims[0].toFixed(1)} cm, rules ${m.checks.rules.map(r => (r.ok ? 'ok' : r.detail)).join(' | ')}`);
 }
 mkdirSync('out', { recursive: true });
-writeFileSync(`out/stamp-pieces${base === 1 ? '' : '-base' + base}.png`, PNG.sync.write(out));
+writeFileSync(`out/stamp-pieces${base === 86 ? '' : '-base' + base}.png`, PNG.sync.write(out));
