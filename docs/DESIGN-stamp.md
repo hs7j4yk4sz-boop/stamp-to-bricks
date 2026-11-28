@@ -39,6 +39,17 @@ Credit: "after ABX Stamps by Art Blocks"; never presented as made or endorsed by
   says to keep those flat or framed. No hidden second plate layer (it would add ~€65).
 - Base plates in Light Bluish Gray (86): they show only through the perforation.
 
+## Stage 3 — the site (done, local)
+
+- `index.html` + `src/main.ts` rewritten for stamps: type a number (or `?id=7`), seed from the API
+  (`src/stamp/load.ts`), model built in a worker (`src/stamp/worker.ts`), the Squiggle site's 3D stage,
+  instructions reader/PDF, kit ZIP, square and 9:16 videos, share image, Pick a Brick CSV and BrickLink XML.
+- Removed from the page: relief, displays, render/glow, image upload, nameplate.
+- The API's 404 has no CORS header: an unclaimed number is detected from the stamp count.
+- Checked in the browser (desktop and phone): stamps 7, 26 (lucky), 123, 51, unclaimed 99999; PDF 12 pages,
+  kit ZIP, video (700 frames, 0 stalls headless). 568 tests pass, production build OK.
+- `node scripts/site-images.cjs` (dev server on 5190) renders `public/hero.jpg` and `public/og.png` from stamp #7.
+
 ## Next
 
-- Stage 3: the site (type a stamp #), 3D view, booklet, video, Pick a Brick CSV, as in Squiggle to Bricks.
+- Publish: public GitHub repo hs7j4yk4sz-boop/stamp-to-bricks + GitHub Pages (0 €), only on John's go.
