@@ -40,7 +40,7 @@ export interface VideoStats { frames: number; gap: number; stalls: number; takes
 export type Box = [number, number, number, number];
 
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-const INK = '#16242f', MUTED = '#5a6b78', CAPTION = 'The original, on Art Blocks';
+const INK = '#16242f', MUTED = '#5a6b78', CAPTION = 'The original, on stamps.abx.io';
 /** seconds: the finished model, the dissolve to the empty panel or base, a beat before the first piece, the build,
  *  the camera's move going on round the finished model, to the nameplate, on it, back, the end under the titles */
 const INTRO = 0.7, FADE = 0.5, LEAD = 0.15, BUILD = 12.8, HERO = 2.6, TO_NP = 1.6, NP_HOLD = 0.9, BACK = 1.6, END = 2.3;
@@ -82,9 +82,9 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** "Chromie Squiggle #1234" and "674 pieces · Frame · 54 × 29 cm" */
 export function videoTitles(m: SqModel, src: VideoSource): [string, string] {
-  const d = m.dims.map(v => Math.round(v)), what = m.format === 'mosaic' ? 'Mosaic' : cap(m.display ?? 'frame');
+  const d = m.dims.map(v => Math.round(v)), what = m.format === 'mosaic' ? 'Flat' : cap(m.display ?? 'frame');
   const size = m.pose === 'wall' ? `${d[0]} × ${d[2]}` : m.format === 'mosaic' ? `${d[0]} × ${d[1]}` : `${d[0]} × ${d[1]} × ${d[2]}`;
-  return [src.id !== null ? `Chromie Squiggle #${src.id}` : 'My Chromie Squiggle', `${m.pieces.length.toLocaleString('en')} pieces · ${what} · ${size} cm`];
+  return [src.id !== null ? `ABX Stamp #${src.id}` : 'My ABX Stamp', `${m.pieces.length.toLocaleString('en')} pieces · ${what} · ${size} cm`];
 }
 
 function loadImage(url: string): Promise<HTMLImageElement | null> {

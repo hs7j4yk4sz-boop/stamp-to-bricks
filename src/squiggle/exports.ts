@@ -10,7 +10,7 @@ import { makeZip } from '../export/zip';
 import type { Role, SqModel } from './model';
 import type { View } from './stage';
 import { NAMEPLATE_MM, nameplatePNG } from './nameplate';
-import { SPECTRUM, WHITE } from './spectrum';
+import { WHITE } from './spectrum';
 
 /** What the exports need from the loaded Squiggle (load.ts's Loaded fits) */
 export interface SquiggleInfo {
@@ -20,27 +20,27 @@ export interface SquiggleInfo {
   notes?: string[];
 }
 
-export const SITE_NAME = 'Squiggle to Bricks';
-export const SITE_URL = 'https://hs7j4yk4sz-boop.github.io/squiggle-to-bricks/';
-const SOURCE_URL = 'https://github.com/hs7j4yk4sz-boop/squiggle-to-bricks';
-const SECTION: Record<Role, string> = { squiggle: 'Squiggle', display: 'Display' };
+export const SITE_NAME = 'Stamp to Bricks';
+export const SITE_URL = 'https://hs7j4yk4sz-boop.github.io/stamp-to-bricks/';
+const SOURCE_URL = 'https://github.com/hs7j4yk4sz-boop/stamp-to-bricks';
+const SECTION: Record<Role, string> = { squiggle: 'Stamp', display: 'Base' };
 const DISPLAY = { frame: 'Frame', floating: 'Floating', backdrop: 'Backdrop' };
 
 // ---------- names and figures ----------
 
 /** "Chromie Squiggle #1234" (or "My Chromie Squiggle" for an upload without a number) */
-export const squiggleName = (src: SquiggleInfo) => (src.id !== null ? `Chromie Squiggle #${src.id}` : 'My Chromie Squiggle');
+export const squiggleName = (src: SquiggleInfo) => (src.id !== null ? `ABX Stamp #${src.id}` : 'My ABX Stamp');
 
 /** Base of every file name: squiggle-1234-frame-large, squiggle-1234-mosaic-small… */
 export const fileBase = (m: SqModel, src: SquiggleInfo) =>
-  `squiggle-${src.id ?? 'upload'}-${m.format === 'mosaic' ? 'mosaic' : m.display ?? 'relief'}-${m.scale}`;
+  `stamp-${src.id ?? 'upload'}`;
 
 /** "Frame · Large", "Mosaic · 96 × 48 studs" */
 export function modelLabel(m: SqModel): string {
   const scale = m.scale === 'large' ? 'Large' : 'Small';
   if (m.format === 'relief') return `${DISPLAY[m.display ?? 'frame']} · ${scale}`;
   const ext = (a: 'x' | 'z', b: 'w' | 'd') => Math.max(...m.pieces.map(p => p[a] + p[b])) - Math.min(...m.pieces.map(p => p[a]));
-  return `Mosaic · ${ext('x', 'w')} × ${ext('z', 'd')} studs`;
+  return `Flat · ${ext('x', 'w')} × ${ext('z', 'd')} studs`;
 }
 
 /** "54 × 29 cm": on the wall width × height, a Mosaic width × depth, else width × depth × height */
@@ -134,7 +134,7 @@ export function shareSubject(m: SqModel): (p: Piece) => boolean {
 
 /** "674 pieces · Frame · 54 × 29 cm", like the video's titles */
 export const figuresText = (m: SqModel) =>
-  `${pieces(m).toLocaleString('en')} pieces · ${m.format === 'mosaic' ? 'Mosaic' : DISPLAY[m.display ?? 'frame']} · ${sizeText(m)}`;
+  `${pieces(m).toLocaleString('en')} pieces · ${m.format === 'mosaic' ? 'Flat' : DISPLAY[m.display ?? 'frame']} · ${sizeText(m)}`;
 
 /**
  * Zoom (about the centre of a w×h render) and shift (px) that bring `box`, the
@@ -271,9 +271,12 @@ export async function shareImage(m: SqModel, src: SquiggleInfo, o: { view?: Part
   x.fillStyle = MUTED; fit(x, url, 500, 17, 400);
   const urlW = x.measureText(url).width;
   x.fillText(url, W - pad, base2);
-  // the mark: a little squiggle of eleven bricks, one per spectrum colour, stepping up and down
-  const bw = 7, mw = SPECTRUM.length * bw, sx = W - pad - siteW - 14 - mw;
-  SPECTRUM.forEach((s, i) => { x.fillStyle = renderHex(s.id); x.fillRect(sx + i * bw, base1 - 17 + Math.round(Math.sin(i * 0.7) * 4), bw, 12); });
+  // the mark: a little stamp, grey perforated edge, two blocks and an outline
+  const mw = 22, sx = W - pad - siteW - 14 - mw, sy = base1 - 21;
+  x.fillStyle = '#fff'; x.fillRect(sx, sy, mw, mw);
+  x.fillStyle = renderHex(86); for (let i = 0; i < mw; i += 4) { x.fillRect(sx + i, sy, 2, 2); x.fillRect(sx + i, sy + mw - 2, 2, 2); x.fillRect(sx, sy + i, 2, 2); x.fillRect(sx + mw - 2, sy + i, 2, 2); }
+  x.fillStyle = renderHex(11); x.fillRect(sx + 5, sy + 5, 5, 6); x.fillStyle = renderHex(7); x.fillRect(sx + 12, sy + 5, 5, 6);
+  x.strokeStyle = renderHex(11); x.lineWidth = 1.5; x.strokeRect(sx + 5.5, sy + 13.5, 11, 4);
   const room = W - pad - Math.max(siteW + 14 + mw, urlW) - 48 - pad;
   const title = `${squiggleName(src)} in bricks`, figures = figuresText(m);
   x.textAlign = 'left'; x.fillStyle = INK; fit(x, title, 800, 42, room);
@@ -297,7 +300,7 @@ export function kitReadme(m: SqModel, src: SquiggleInfo, files: { name: string; 
     `${squiggleName(src)} in bricks: ${modelLabel(m)}`,
     `Made with ${SITE_NAME}: ${SITE_URL}`,
     '',
-    `${pieces(m).toLocaleString('en')} pieces in ${m.bom.length} lots (Squiggle ${s.squiggle.pieces.toLocaleString('en')} · Display ${s.display.pieces.toLocaleString('en')}) · ${m.steps.length} build steps`,
+    `${pieces(m).toLocaleString('en')} pieces in ${m.bom.length} lots (Stamp ${s.squiggle.pieces.toLocaleString('en')} · Base ${s.display.pieces.toLocaleString('en')}) · ${m.steps.length} build steps`,
     `Size ≈ ${size} · Weight ≈ ${kg(m.grams)}`,
     `Cost ≈ €${m.cost}: an estimate from LEGO Pick a Brick prices (Sept 2026), an order of magnitude, not a quote.`,
     '',
@@ -308,9 +311,9 @@ export function kitReadme(m: SqModel, src: SquiggleInfo, files: { name: string; 
     `LEGO Pick a Brick, LEGO's own shop for single pieces: open https://www.lego.com/pick-and-build/pick-a-brick, click "Upload List" next to the search bar and choose ${pab.length > 1 ? `the Pick a Brick files, one after the other (${pab.length} files: at most 400 references per file)` : 'the Pick a Brick file'}. LEGO adds every piece it has to your bag and lists any it couldn't add: get those on BrickLink. Uploading a list isn't available in every country.`,
     'BrickLink, a marketplace of independent shops: sign in, open Want → Upload (https://www.bricklink.com/v2/wanted/upload.page), choose "Upload BrickLink XML format", paste the content of the .xml file, then open the new wanted list and use "Buy All" to find shops.',
     'Always review your cart carefully before paying. You buy directly from LEGO or from BrickLink sellers: prices, availability, shipping, returns and customer service are entirely theirs.',
-    '',
+    ...(m.nameplate ? ['',
     'THE NAMEPLATE',
-    `The black 2 × 6 tile carries the Squiggle's name: "${m.nameplate?.lines.join(' / ') ?? squiggleName(src)}". Print the nameplate PNG at 100 % (not "fit to page": it is ${NAMEPLATE_MM[0]} × ${NAMEPLATE_MM[1]} mm at 600 dpi) on white sticker paper, cut it along the marks and stick it on the tile. Or have a black 2 × 6 tile engraved with the same text.`,
+    `The black 2 × 6 tile carries the Squiggle's name: "${m.nameplate?.lines.join(' / ') ?? squiggleName(src)}". Print the nameplate PNG at 100 % (not "fit to page": it is ${NAMEPLATE_MM[0]} × ${NAMEPLATE_MM[1]} mm at 600 dpi) on white sticker paper, cut it along the marks and stick it on the tile. Or have a black 2 × 6 tile engraved with the same text.`] : []),
   ];
   if (m.hanging) out.push('', 'HANGING THE FRAME', `${m.hanging.advice} The instructions show where, on the "Hanging" page.`);
   if (m.bom.some(l => l.hidden)) out.push('', 'THE CLEAR PIECES', 'The Trans-Clear round pieces are the hidden supports: they hold the Squiggle above the base and almost disappear.');
@@ -321,9 +324,9 @@ export function kitReadme(m: SqModel, src: SquiggleInfo, files: { name: string; 
     'Models are generated automatically and checked by software only. They have NOT been physically built. Parts may be missing, wrong or unavailable, and the result may not hold together.',
     'Weights and prices are estimates. Provided "as is", without warranty of any kind. Use at your own risk.',
     'Personal use only: do not sell the models, the instructions or kits made from them.',
-    'Unofficial fan project · Not affiliated with, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink. LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable.',
+    'Unofficial fan project · Not made, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink. LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable.',
     '', 'CREDITS',
-    "Chromie Squiggle by Snowfro / Art Blocks. Made by John Karp. Inspired by @victormustar's Microduck (https://x.com/victormustar).",
+    'After ABX Stamps by Art Blocks (https://stamps.abx.io), CC0 art. Made by John Karp. Sister project of Punk to Bricks and Squiggle to Bricks.',
     `Source code (MIT License): ${SOURCE_URL}`, '');
   return out.join('\r\n');
 }
@@ -335,14 +338,14 @@ export function kitReadme(m: SqModel, src: SquiggleInfo, files: { name: string; 
  */
 export async function makeKit(m: SqModel, src: SquiggleInfo, booklet: Blob, o: { share?: Blob; nameplate?: { plain: Blob; cutMarks: Blob } } = {}): Promise<Blob> {
   const base = fileBase(m, src), pab = pickABrickFiles(m), pabNames = pickABrickNames(m, src, pab.length);
-  const [share, np] = await Promise.all([o.share ?? shareImage(m, src), o.nameplate ?? nameplateFiles(m)]);
+  const [share, np] = await Promise.all([o.share ?? shareImage(m, src), m.nameplate ? o.nameplate ?? nameplateFiles(m) : null]);
   const files: { name: string; data: Blob | string; about: string }[] = [
     { name: `${base}-instructions.pdf`, data: booklet, about: 'step-by-step building instructions, with the parts list and the nameplate to print' },
-    { name: `${base}-parts.csv`, data: partsCSV(m), about: 'parts list, one line per lot, Squiggle and Display sections: BrickLink part and colour, LEGO Element ID, weight, estimated price' },
+    { name: `${base}-parts.csv`, data: partsCSV(m), about: 'parts list, one line per lot, Stamp and Base sections: BrickLink part and colour, LEGO Element ID, weight, estimated price' },
     ...pab.map((data, i) => ({ name: pabNames[i], data, about: `LEGO Pick a Brick upload list (Element IDs and quantities)${pab.length > 1 ? `, file ${i + 1} of ${pab.length}` : ''}` })),
     { name: `${base}-bricklink.xml`, data: brickLinkXML(m), about: 'BrickLink wanted list with every lot' },
-    { name: `${base}-nameplate.png`, data: np.plain, about: `the nameplate at real size (${NAMEPLATE_MM[0]} × ${NAMEPLATE_MM[1]} mm, 600 dpi)` },
-    { name: `${base}-nameplate-cut-marks.png`, data: np.cutMarks, about: 'the same on a white sheet, with cut marks' },
+    ...(np ? [{ name: `${base}-nameplate.png`, data: np.plain, about: `the nameplate at real size (${NAMEPLATE_MM[0]} × ${NAMEPLATE_MM[1]} mm, 600 dpi)` },
+      { name: `${base}-nameplate-cut-marks.png`, data: np.cutMarks, about: 'the same on a white sheet, with cut marks' }] : []),
     { name: `${base}-share.png`, data: share, about: 'a picture to share (1200 × 630)' },
   ];
   const readme = kitReadme(m, src, [...files, { name: 'README.txt', about: 'this file' }]);

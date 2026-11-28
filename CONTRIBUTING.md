@@ -13,7 +13,7 @@ Only use images you have the right to use, and say where they come from.
 
 ## Improve the 3D model
 
-Model building lives in `src/core/` here, and in `src/squiggle/` in squiggle-to-bricks. Open an issue first for anything big. A change must keep every model buildable: 0 floating pieces and 0 collisions in the checks (`npm test`), and show before / after pictures in the PR.
+Model building lives in `src/stamp/` (the stamp) and `src/core/` + `src/squiggle/mosaic.ts` (the tile placer, shared with Squiggle to Bricks). Open an issue first for anything big. A change must keep every model buildable: 0 floating pieces and 0 collisions in the checks (`npm test`), and show before / after pictures in the PR.
 
 ## Rules
 

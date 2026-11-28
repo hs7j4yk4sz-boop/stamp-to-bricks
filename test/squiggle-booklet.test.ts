@@ -174,8 +174,8 @@ describe('part icons', () => {
     // one format everywhere: display · size · studs
     expect(modelTitle(model(1234, 'frame'))).toBe('Frame · Large · 64 × 32 studs');
     expect(modelTitle(model(1234, 'frame', 'small'))).toBe('Frame · Small · 48 × 24 studs');
-    expect(modelTitle(model(1234, 'mosaic'))).toBe('Mosaic · 96 × 48 studs');
-    expect(modelTitle(model(1234, 'mosaic', 'small'))).toBe('Mosaic · 64 × 32 studs');
+    expect(modelTitle(model(1234, 'mosaic'))).toBe('Flat · 96 × 48 studs');
+    expect(modelTitle(model(1234, 'mosaic', 'small'))).toBe('Flat · 64 × 32 studs');
     // Floating and Backdrop stand on a socle: its size, not the Frame's panel
     expect(modelTitle(model(1234, 'floating'))).toBe('Floating · Large · 48 × 40 studs');
     expect(modelTitle(model(1234, 'backdrop'))).toMatch(/^Backdrop · Large · \d+ × \d+ studs$/);
@@ -349,8 +349,8 @@ describe('page texts', () => {
   });
   it('names the Squiggle like the page does', () => {
     const m = model(1234, 'frame'), src = { id: null, hash: null, features: {}, origin: 'upload' as const, original: '' };
-    expect(new SqPageMaker(m, src).title).toBe('My Chromie Squiggle · Frame · Large · 64 × 32 studs');
-    expect(new SqPageMaker(m, { ...src, id: 1234, origin: 'script' }).title).toBe('Chromie Squiggle #1234 · Frame · Large · 64 × 32 studs');
+    expect(new SqPageMaker(m, src).title).toBe('My ABX Stamp · Frame · Large · 64 × 32 studs');
+    expect(new SqPageMaker(m, { ...src, id: 1234, origin: 'script' }).title).toBe('ABX Stamp #1234 · Frame · Large · 64 × 32 studs');
   });
 });
 

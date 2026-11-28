@@ -10,14 +10,12 @@
 
 Weights and costs shown on the site are estimates (the cost comes from LEGO Pick a Brick prices, as an order of magnitude), not quotes.
 
-## Personal use
+## The art
 
-Squiggle to Bricks is for building your own Chromie Squiggle, for yourself. Please don't sell the models, the instructions, or kits made from them.
-
-Chromie Squiggle is an artwork by Snowfro, published by Art Blocks. The site reads a Squiggle's public data (its hash and features) and its generator script from Art Blocks' public endpoints, and redraws it in your browser to design a brick model of it. Art Blocks' pictures of the Squiggles are loaded from Art Blocks, not hosted here.
+ABX Stamps are by Art Blocks. The stamp art is CC0 (public domain), so a brick version can be built, shared and even sold, but the Art Blocks name and squiggle are Art Blocks trademarks: never present a model, kit or instructions as made or endorsed by Art Blocks. The site reads a stamp's public data (its seed, lucky draw and claim date) from the ABX Stamps API at stamps.abx.io and redraws its blocks in your browser. The stamps' pictures are loaded from stamps.abx.io, not hosted here.
 
 ## Legal notice
 
-Unofficial fan project · Not affiliated with, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink. LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable. No purchases, payments or personal data go through this site. Models are computer-checked, not physically built.
+Unofficial fan project · Not made, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink. LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable. No purchases, payments or personal data go through this site. Models are computer-checked, not physically built.
 
-The site is 100% static: everything runs in your browser. There is no server, no account, no payment, no affiliate link and no visitor tracking. A picture you upload stays on your device.
+The site is 100% static: everything runs in your browser. There is no server, no account, no payment, no affiliate link and no visitor tracking.

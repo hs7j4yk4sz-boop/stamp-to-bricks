@@ -360,7 +360,7 @@ function footer(x: Ctx, n: number, title: string) {
   x.fillStyle = BAND; x.fillRect(0, PH - FOOT, PW, FOOT);
   x.fillStyle = INK; font(x, 26, 700); x.textAlign = 'left'; x.fillText(title, 60, PH - 36);
   x.textAlign = 'right'; x.fillText(String(n), PW - 60, PH - 36);
-  font(x, 20); x.fillStyle = SUB; x.fillText('Squiggle to Bricks', PW - 120, PH - 37); x.textAlign = 'left';
+  font(x, 20); x.fillStyle = SUB; x.fillText('Stamp to Bricks', PW - 120, PH - 37); x.textAlign = 'left';
 }
 /** the finished model's render, its background colour, and how far its top and bottom edges may fade (px) */
 interface Hero { img: HTMLCanvasElement; bg: string; fade: number }
@@ -385,7 +385,7 @@ function sizeText(m: SqModel) {
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** "Frame · Large · 64 × 32 studs" (the white panel), "Floating · Large · 48 × 40 studs" (the base), "Mosaic · 96 × 48 studs" */
 export function modelTitle(m: SqModel): string {
-  if (m.format === 'mosaic') return `Mosaic · ${m.scale === 'large' ? '96 × 48' : '64 × 32'} studs`;
+  if (m.format === 'mosaic') { const ext = (a: 'x' | 'z', b: 'w' | 'd') => Math.max(...m.pieces.map(p => p[a] + p[b])) - Math.min(...m.pieces.map(p => p[a])); return `Flat · ${ext('x', 'w')} × ${ext('z', 'd')} studs`; }
   const d = m.display ?? 'frame', size = m.scale === 'large' ? 'Large' : 'Small';
   if (d === 'frame') return `Frame · ${size} · ${m.scale === 'large' ? '64 × 32' : '48 × 24'} studs`;
   const base = m.pieces.filter(p => p.y === 0), ext = (a: 'x' | 'z', b: 'w' | 'd') => Math.max(...base.map(p => p[a] + p[b])) - Math.min(...base.map(p => p[a]));
@@ -901,7 +901,7 @@ export class SqPageMaker {
     const { m, src } = this, [hero, orig] = await Promise.all([this.hero('cover', PW, 640), this.original()]);
     const [pg, x] = blank(hero.bg);
     drawHero(x, hero, 158);
-    x.fillStyle = INK; font(x, 22, 700); x.fillText('SQUIGGLE TO BRICKS · BUILDING INSTRUCTIONS', 64, 62);
+    x.fillStyle = INK; font(x, 22, 700); x.fillText('STAMP TO BRICKS · BUILDING INSTRUCTIONS', 64, 62);
     font(x, 70, 800); x.fillText(squiggleName(src), 60, 138);
     font(x, 30); x.fillStyle = SUB; x.textAlign = 'right';
     x.fillText(m.format === 'mosaic' ? modelTitle(m) : `Relief · ${modelTitle(m)}`, PW - 64, 136); x.textAlign = 'left';
@@ -910,10 +910,10 @@ export class SqPageMaker {
     x.save(); x.shadowColor = 'rgba(20,35,50,.25)'; x.shadowBlur = 18; x.shadowOffsetY = 6;
     x.fillStyle = '#fff'; x.fillRect(ox - 10, oy - 10, ow + 20, oh + 20); x.restore();
     x.drawImage(orig, ox, oy, ow, oh);
-    x.fillStyle = SUB; font(x, 19, 600); x.fillText(src.origin === 'upload' ? 'THE ORIGINAL (UPLOADED)' : 'THE ORIGINAL · ART BLOCKS', ox - 8, oy - 24);
+    x.fillStyle = SUB; font(x, 19, 600); x.fillText(src.origin === 'upload' ? 'THE ORIGINAL (UPLOADED)' : 'THE ORIGINAL · ABX STAMPS', ox - 8, oy - 24);
     // key figures
     const figs: [string, string][] = [
-      [m.pieces.length.toLocaleString('en'), `pieces (Squiggle ${m.subtotals.squiggle.pieces} · Display ${m.subtotals.display.pieces})`],
+      [m.pieces.length.toLocaleString('en'), `pieces (Stamp ${m.subtotals.squiggle.pieces} · Base ${m.subtotals.display.pieces})`],
       [sizeText(m).split(',')[0], sizeText(m).split(', ')[1]],
       [kg(m.grams), 'estimated weight'],
       [`≈ €${Math.round(m.cost)}`, 'order of magnitude, Pick a Brick prices'],
@@ -947,10 +947,10 @@ export class SqPageMaker {
         if (k) y += INV.gap;
         const s = m.subtotals[r.head];
         x.fillStyle = BAND; x.beginPath(); x.roundRect(52, y, PW - 104, INV.head - 12, 12); x.fill();
-        x.fillStyle = INK; font(x, 27, 800); x.fillText(r.head === 'squiggle' ? 'Squiggle' : 'Display', 72, y + 34);
-        const lead = x.measureText(r.head === 'squiggle' ? 'Squiggle' : 'Display').width;
+        x.fillStyle = INK; font(x, 27, 800); x.fillText(r.head === 'squiggle' ? 'Stamp' : 'Base', 72, y + 34);
+        const lead = x.measureText(r.head === 'squiggle' ? 'Stamp' : 'Base').width;
         const what = r.head === 'squiggle' ? (m.format === 'mosaic' ? 'the coloured tiles' : 'the ribbon of colour')
-          : m.format === 'mosaic' ? 'the black base and background' : m.display === 'frame' ? 'the frame, panel, nameplate and hanging bricks'
+          : m.format === 'mosaic' ? 'the grey base plates' : m.display === 'frame' ? 'the frame, panel, nameplate and hanging bricks'
           : `the base, supports${m.display === 'backdrop' ? ', wall' : ''} and nameplate`;
         font(x, 21); x.fillStyle = SUB;
         x.fillText(`${r.cont ? '(continued) · ' : ''}${s.pieces} pieces · ${s.lots} lots · ${kg(s.grams)} · ≈ €${s.cost} · ${what}`, 88 + lead, y + 33);
@@ -1252,13 +1252,12 @@ export class SqPageMaker {
     drawHero(x, hero, 110);
     x.fillStyle = INK; font(x, 56, 800); x.fillText(`${squiggleName(src)}, in bricks`, 60, 92);
     x.fillStyle = SUB; font(x, 26); x.textAlign = 'right'; x.fillText('Finished', PW - 64, 90); x.textAlign = 'left';
-    const origin = { script: 'Redrawn from Art Blocks’ public API with the Squiggle’s own script.', port: 'Redrawn from Art Blocks’ token data with a port of the Squiggle’s script.', image: 'Read from Art Blocks’ picture of the token: the variant details are approximate.', upload: 'Read from an uploaded picture: the variant details are approximate.' };
     const rows = [
-      'Chromie Squiggle by Snowfro / Art Blocks. Made by John Karp. Inspired by @victormustar’s Microduck.',
-      ...(src.origin ? [origin[src.origin]] : []),
-      'Unofficial fan project for personal use only, not for sale. Not affiliated with, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink.',
+      'After ABX Stamps by Art Blocks (stamps.abx.io), CC0 art. Made by John Karp. Sister project of Punk to Bricks and Squiggle to Bricks.',
+      'Drawn from the stamp’s seed on Base, with the rules of the on-chain generator.',
+      'Unofficial fan project for personal use only, not for sale. Not made, sponsored or endorsed by Art Blocks, the LEGO Group or BrickLink.',
       'Models are generated automatically and checked by software only: they have not been physically built. Provided “as is”, without warranty of any kind.',
-      'LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable. Source: github.com/hs7j4yk4sz-boop/squiggle-to-bricks (MIT License).',
+      'LEGO® is a trademark of the LEGO Group. Parts data: Rebrickable. Source: github.com/hs7j4yk4sz-boop/stamp-to-bricks (MIT License).',
     ];
     let y = 890;
     font(x, 21);
@@ -1313,7 +1312,7 @@ export async function makeBooklet(m: SqModel, src: BookletSource, onProgress?: (
   const { jsPDF } = await import('jspdf');
   const pm = new SqPageMaker(m, src, o);
   const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
-  pdf.setProperties({ title: `${squiggleName(src)} in bricks · ${modelTitle(m)} · building instructions`, creator: 'Squiggle to Bricks' });
+  pdf.setProperties({ title: `${squiggleName(src)} in bricks · ${modelTitle(m)} · building instructions`, creator: 'Stamp to Bricks' });
   try {
     for (let n = 1; n <= pm.total; n++) {
       if (n > 1) pdf.addPage('a4', 'landscape');

@@ -1,5 +1,5 @@
 {
-  "name": "squiggle-to-bricks",
+  "name": "stamp-to-bricks",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,9 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
-    "verify": "tsx scripts/verify-squiggle.ts",
-    "flow": "node scripts/ui-flow.cjs"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^26.6.2",
@@ -28,5 +26,5 @@
     "three": "^0.186.1"
   },
   "license": "MIT",
-  "description": "Build your Chromie Squiggle with real bricks: 3D build animation, instructions and parts lists, in the browser."
+  "description": "Build your ABX Stamp with real bricks: 3D build animation, instructions and parts lists, in the browser."
 }
