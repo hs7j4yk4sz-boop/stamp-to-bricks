@@ -24,6 +24,15 @@ Sister project of [Punk to Bricks](https://github.com/hs7j4yk4sz-boop/punk-to-br
 - **Real pieces** (`src/stamp/build.ts`): grey base plates, one layer of tiles merged into the largest sold sizes (the tile placer of Squiggle to Bricks, `src/squiggle/mosaic.ts`), round 1×1 plates for the dots, the perforation left open on the grey base. The art is never recoloured.
 - **Checked**: every claimed stamp builds with 0 collisions, 0 floating pieces and every stud in the stamp's colour (`npm test` covers a sample; `scripts/stamp-pieces.ts` draws any stamp's pieces from above).
 
+## For AI agents and bots
+
+[`llms.txt`](https://hs7j4yk4sz-boop.github.io/stamp-to-bricks/llms.txt) explains the site and the model to coding agents, like [stamps.abx.io/llms.txt](https://stamps.abx.io/llms.txt). Any stamp as data, no browser:
+
+```bash
+npx tsx scripts/stamp.ts 7                 # summary JSON: pieces, size, cost, checks, parts
+npx tsx scripts/stamp.ts 7 --pick-a-brick  # or --pieces, --picture, --csv, --bricklink
+```
+
 ## Develop
 
 ```bash
